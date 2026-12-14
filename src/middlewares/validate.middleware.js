@@ -1,8 +1,8 @@
 const ApiError = require('../utils/ApiError');
 
-function formatZodIssues(issues) {
+function formatZodIssues(issues, target) {
   return issues.map((issue) => ({
-    field: issue.path.join('.') || 'body',
+    field: issue.path.join('.') || target,
     message: issue.message,
   }));
 }
@@ -17,7 +17,7 @@ function validate(schema, target = 'body') {
           400,
           'Validation failed',
           'VALIDATION_ERROR',
-          formatZodIssues(result.error.issues)
+          formatZodIssues(result.error.issues, target)
         )
       );
     }
